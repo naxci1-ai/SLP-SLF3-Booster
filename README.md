@@ -3,14 +3,15 @@
 > the app formerly published as **SLP Launcher Lite**. The previous GitHub account
 > (**naxci1**) was suspended without notice on 2026-10-30 (appeal submitted); the project
 > continued on this account (**naxci1-ai**) and now lives here. If you followed the project
-> under either of the two names — you are in the right place. Installing this version over
-> SLP Launcher Lite keeps your settings, profiles and history.
+> under either of the two names — you are in the right place. **SLP & SLF3 Booster is a
+> separate program**: it installs into its own folder and gets its own entry in Windows
+> and its own data folder. SLP Launcher Lite, if you have it, is left untouched.
 
 
 # SLP & SLF3 Booster
 
-[![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases)
-[![Release](https://img.shields.io/badge/release-v2.0.0-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases)
+[![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
+[![Release](https://img.shields.io/badge/release-v2.0.2-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.2)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-23252b?style=for-the-badge)](#requirements)
 
 **A compact, 3D-styled launcher, tuner & live monitor for Topaz Video AI's SLP-2.5 / SLP-2.6 (Starlight Precision) and SLF-3 models — Windows, installed app with built-in auto-update.**
@@ -99,17 +100,17 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 
 ## Download & install
 
-[![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases)
+[![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
 
-1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_Lite_Setup_vX.Y.Z.exe`.
-2. Run it — a standard wizard installs the app to Program Files and creates desktop & Start Menu shortcuts. Installing over an existing **SLP Launcher Lite** keeps your settings, profiles and history.
+1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.2.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.2/SLP_SLF3_Booster_Setup_v2.0.2.exe)**.
+2. Run it — a standard wizard installs the app to `C:\Program Files\SLP & SLF3 Booster` and creates desktop & Start Menu shortcuts. It gets its own entry in **Apps & features**. SLP Launcher Lite, if installed, is a separate program and is left untouched — the two do not share files, settings or history.
 3. Done. Future updates arrive **in-app**: the header button turns red **Update!** when a new release is published — one click installs it silently, no manual re-download.
 
 Every release carries a `SHA256SUMS.txt` file: compare the setup's SHA-256 with it before installing.
 
-> ℹ️ The first release of SLP & SLF3 Booster (**v2.0.0**) is being prepared and will appear on the Releases page. Until then the previous version, **SLP Launcher Lite v1.8.4**, remains available in the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4).
+> ℹ️ The first release of SLP & SLF3 Booster is **v2.0.2** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.2). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
 
-Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to the app; if the install folder is read-only, the app automatically uses `%LOCALAPPDATA%\SLP Launcher Lite` instead. Uninstall any time from Windows **Apps & features**.
+Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to the app; if the install folder is read-only (the normal case), the app automatically uses `%LOCALAPPDATA%\SLP & SLF3 Booster` instead — its own folder, apart from SLP Launcher Lite's. Uninstall any time from Windows **Apps & features**.
 
 > ⚠️ Some antivirus products flag PyInstaller-packed EXEs generically. The binary contains only Python, PySide6 (Qt) and psutil — if your AV complains, add an exclusion for the EXE.
 
@@ -424,7 +425,7 @@ Requires no admin rights for launching/monitoring; only the first Launch and the
 | SLP fields are greyed out | Mode is set to **SLF-3**: its engine manages tiles, colour and the decoder itself. Switch Mode to SLP to use them |
 | Patch says *file locked* | Topaz is still running — close it, then Patch |
 | Windows asks for administrator permission on Patch | Normal when Topaz is in `C:\Program Files` — accept the single UAC prompt; if you decline it, Patch is not applied |
-| Patch says *ACCESS DENIED* after accepting UAC | Something is blocking the elevated copy — right-click `SLP_Lite.exe` → **Run as administrator**, then Patch |
+| Patch says *ACCESS DENIED* after accepting UAC | Something is blocking the elevated copy — right-click `SLP_SLF3_Booster.exe` → **Run as administrator**, then Patch |
 | GPU/VRAM bars show `—` | `nvidia-smi` not available (driver issue) — monitoring only, rendering unaffected |
 | Antivirus flags the EXE | PyInstaller false positive; add an exclusion |
 | History row click opens the folder but no file selected | The file was moved/deleted after the render — the Booster opens its folder instead |
@@ -444,7 +445,7 @@ Yes. The temporal chunk is the biggest lever: Topaz's own 121 / 21 processes 21 
 The Booster never asks for more memory than the card has free at the output resolution. SLF-3 needs about 11.9 GB for 181 frames at 720p and a full 16 GB card for 361 — and bigger chunks were not faster. If Render Status shows *(memory cap)*, the value shown is the right one for that render.
 
 **Where is my data?**
-In `SLP_Lite_Data\` next to the app (or `%LOCALAPPDATA%\SLP Launcher Lite` when the install folder is read-only): `preset.json`, `profiles.json`, `history.json`, cached wheels. Uninstalling removes the app; delete that folder too for a fully clean removal.
+In `SLP_Lite_Data\` next to the app (or `%LOCALAPPDATA%\SLP & SLF3 Booster` when the install folder is read-only): `preset.json`, `profiles.json`, `history.json`, cached wheels. Uninstalling removes the app; delete that folder too for a fully clean removal. SLP Launcher Lite has its own, separate data folder.
 
 **Is this affiliated with Topaz Labs?**
 No — an independent companion tool. Topaz Video AI and Starlight are products of Topaz Labs, LLC; a Topaz license is required to use the models.
