@@ -128,11 +128,11 @@ Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to th
 
 ## The UI tour
 
-![SLP & SLF3 Booster — main window](app_screenshot_v175.png)
+![SLP & SLF3 Booster v2.0.2 — main window](app_screenshot_v202.png)
 
-*The main window as of v1.7.5. v2.0 adds the **Mode** switch (`SLP` / `SLF-3`) in the top row, left of **Profile**; everything else is in the same place.*
+*The main window as of v2.0.2, in **SLF-3** mode during a render.*
 
-*Left:* settings (pipeline parameters, VAE tiling, Topaz path & launch). *Right of settings:* profiles, log selector and the cuDNN panel. *Right edge:* system monitor. *Below:* live render status with dual 3D progress rings and the chunk table, then the render history.
+*Left:* settings (pipeline parameters, VAE tiling, Topaz path & launch). *Right of settings:* Mode, profiles, log selector and the cuDNN panel. *Right edge:* system monitor. *Below:* live render status with three 3D progress rings (chunk, file, queue) and the chunk table, then the render history.
 
 - **Header** — app title, live Topaz status, the version-check / **Update!** button, and **GitHub** (opens this repository).
 - **Version strip** — the *installed* stack (Python / PyTorch / CUDA / cuDNN) is read from your actual Topaz folder, plus the active attention mode.
