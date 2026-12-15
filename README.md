@@ -11,7 +11,7 @@
 # SLP & SLF3 Booster
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
-[![Release](https://img.shields.io/badge/release-v2.0.2-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.2)
+[![Release](https://img.shields.io/badge/release-v2.0.3-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.3)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-23252b?style=for-the-badge)](#requirements)
 
 **A compact, 3D-styled launcher, tuner & live monitor for Topaz Video AI's SLP-2.5 / SLP-2.6 (Starlight Precision) and SLF-3 models — Windows, installed app with built-in auto-update.**
@@ -56,7 +56,8 @@ Topaz Video AI ships the **SLP-2.5 / SLP-2.6 (Starlight Precision)** video-resto
 - **caps the chunk to what the card really has free** and shows in Render Status which value was used;
 - **live-monitors every render** directly from Topaz's own log: current file, phase (VAE Encode → DiT Upscale → VAE Decode), chunk table, ETA, dual 3D progress rings;
 - **records a permanent history** of finished files (frames, chunks, total time, average fps) — click any row to open its folder;
-- **checks and patches the cuDNN library** inside Topaz's bundled PyTorch, from a SHA-256-verified official source.
+- **checks and patches the cuDNN library** inside Topaz's bundled PyTorch, from a SHA-256-verified official source;
+- **unlocks Starlight 2.6 and Starlight Fast 3 on 8–12 GB GPUs** (Topaz 1.8+) with the optional **12GB Patch** — reversible, the original file is backed up.
 
 All of this in a compact app with a dark 3D-styled interface — a standard Windows installer that keeps itself up to date.
 
@@ -81,7 +82,8 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 | Live monitor | File, phase, frames done/total, chunk counter, input/output fps, resolution, chunk time, ETA |
 | Progress | Two circular 3D rings — per-chunk progress and overall progress with "ends HH:MM" estimate |
 | Chunk table | Encode / DiT / Decode / total seconds and fps for each finished chunk |
-| History | One row per finished file, `hh:mm:ss` total time, folder-open on click |
+| History | One row per finished file, `hh:mm:ss` total time, folder-open on click; columns can be resized and reordered, and it is remembered |
+| 12GB Patch | Lowers Topaz's 12 GB rule for Starlight 2.6 / Starlight Fast 3 so 8–12 GB GPUs can use them (Topaz 1.8+): red when Topaz blocks your GPU, green when patched, **Revert** restores the original |
 | Log analyzer | Open ANY Topaz `.tzlog` and replay its analysis (read-only) |
 | Profiles | Save / load / delete named setting profiles |
 | cuDNN | Version check (green/red), two patch targets, verified download, safe swap with backup |
@@ -102,13 +104,13 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
 
-1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.2.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.2/SLP_SLF3_Booster_Setup_v2.0.2.exe)**.
+1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.3.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.3/SLP_SLF3_Booster_Setup_v2.0.3.exe)**.
 2. Run it — a standard wizard installs the app to `C:\Program Files\SLP & SLF3 Booster` and creates desktop & Start Menu shortcuts. It gets its own entry in **Apps & features**. SLP Launcher Lite, if installed, is a separate program and is left untouched — the two do not share files, settings or history.
 3. Done. Future updates arrive **in-app**: the header button turns red **Update!** when a new release is published — one click installs it silently, no manual re-download.
 
 Every release carries a `SHA256SUMS.txt` file: compare the setup's SHA-256 with it before installing.
 
-> ℹ️ The first release of SLP & SLF3 Booster is **v2.0.2** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.2). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
+> ℹ️ The latest release of SLP & SLF3 Booster is **v2.0.3** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.3). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
 
 Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to the app; if the install folder is read-only (the normal case), the app automatically uses `%LOCALAPPDATA%\SLP & SLF3 Booster` instead — its own folder, apart from SLP Launcher Lite's. Uninstall any time from Windows **Apps & features**.
 
@@ -132,7 +134,7 @@ Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to th
 
 *The main window as of v2.0.2, in **SLF-3** mode during a render.*
 
-*Left:* settings (pipeline parameters, VAE tiling, Topaz path & launch). *Right of settings:* Mode, profiles, log selector and the cuDNN panel. *Right edge:* system monitor. *Below:* live render status with three 3D progress rings (chunk, file, queue) and the chunk table, then the render history.
+*Left:* settings (pipeline parameters, VAE tiling, Topaz path & launch, log selector). *Right of settings:* Mode, profiles, the cuDNN panel, 12GB Patch and Autobackup (the screenshot shows v2.0.2, where the log selector was still on the right and 12GB Patch did not exist yet). *Right edge:* system monitor. *Below:* live render status with three 3D progress rings (chunk, file, queue) and the chunk table, then the render history.
 
 - **Header** — app title, live Topaz status, the version-check / **Update!** button, and **GitHub** (opens this repository).
 - **Version strip** — the *installed* stack (Python / PyTorch / CUDA / cuDNN) is read from your actual Topaz folder, plus the active attention mode.
@@ -232,6 +234,14 @@ Topaz bundles its own cuDNN inside `neuroserver\...\torch\lib\`. The Booster sho
 Rules enforced for safety: Topaz must be **completely closed** before patching (locked DLLs are detected). If Topaz is installed under `C:\Program Files`, Windows shows **one UAC prompt** — accept it and the patch applies automatically (no need to relaunch as administrator). A cached wheel `cudnn-<version>.whl` in `SLP_Lite_Data\` is reused, so you can also patch offline.
 
 **Every new Topaz version requires a cuDNN update — press Patch after installing a new Topaz.**
+
+**12GB Patch — Starlight 2.6 and Starlight Fast 3 on 8–12 GB GPUs (Topaz 1.8+).** Topaz 1.8 asks for 12 GB of GPU memory before it offers these two models, and it measures the memory the way Windows reports it — slightly less than the card's name, so even real 12 GB cards get *"requires at least 12GB of GPU Memory"*. The button sits directly under the cuDNN row:
+
+- **red** — Topaz blocks these models on your GPU: press **12GB Patch**. It lowers that one rule inside `Topaz Video.exe` from 12 GB to 6 GB. Topaz must be closed; one UAC prompt when Topaz is in `C:\Program Files`. The original file is backed up first.
+- **green** — patched. **Revert** next to it restores the original `Topaz Video.exe` at any time.
+- no colour — your GPU passes Topaz's rule anyway (16 GB and up), nothing to do.
+
+What it does not do: give the model more memory. Starlight Fast 3 takes about 10 GB at 720p and Starlight 2.6 about 7 GB, so on an 8 GB card Starlight Fast 3 will most likely run out of memory — use Starlight 2.6 there. The patch was measured on a 16 GB card only; if you run it on a real 8–12 GB card, your feedback in the [issues](https://github.com/naxci1-ai/SLP-SLF3-Booster/issues) is welcome. A **Topaz update replaces the patched file** — press the button again afterwards. The patched file loses Topaz's digital signature until you press Revert.
 
 ## Log analyzer (external tzlog)
 
@@ -398,6 +408,8 @@ progress bar with ETA.
 
 One row per finished render: time, file, in/out resolution & fps, frames, chunks, total time as `hh:mm:ss`, and average fps. Click the 📁 icon to reveal the file in Explorer (if the file was moved, its folder opens instead). Rows are appended automatically the moment Topaz reports *"total processing time"* for a render — previews are excluded. **Clear History** wipes the table.
 
+The columns are yours to arrange: drag a column's edge to make it wider or narrower, drag a column title left or right to move it — widths and order are remembered at the next start. Until you change anything, every column is fitted to its content the first time the table fills; the **File** column takes the remaining width.
+
 ## How it works (technical)
 
 The Booster does **not** change Topaz's models, its license or its program files. When you press Launch, it starts `Topaz Video.exe` with environment variables describing the tuned parameters and a small **process-local hook**:
@@ -407,9 +419,9 @@ The Booster does **not** change Topaz's models, its license or its program files
 - on **Topaz 1.8+** the settings are arguments of the model's own calls: the module rewrites them for the current process — the temporal chunk and overlap for both models, and for SLP also the colour, the VAE tiles and the offload device. The chunk is capped to the GPU memory that is free when the render starts;
 - every value that was applied is written to the same log Topaz reads, and the Render Status line shows it.
 
-When Topaz exits, nothing of the tuning remains. The cuDNN patcher is the **only** feature that changes existing files in the Topaz folder, and it always keeps `.bak` backups.
+When Topaz exits, nothing of the tuning remains. The cuDNN patcher and the optional 12GB Patch are the **only** features that change existing files in the Topaz folder, and both keep backups to restore the originals.
 
-Requires no admin rights for launching/monitoring; only the first Launch and the optional cuDNN patch may need elevation.
+Requires no admin rights for launching/monitoring; only the first Launch and the optional cuDNN and 12GB patches may need elevation.
 
 ## Troubleshooting
 
@@ -428,6 +440,9 @@ Requires no admin rights for launching/monitoring; only the first Launch and the
 | Patch says *ACCESS DENIED* after accepting UAC | Something is blocking the elevated copy — right-click `SLP_SLF3_Booster.exe` → **Run as administrator**, then Patch |
 | GPU/VRAM bars show `—` | `nvidia-smi` not available (driver issue) — monitoring only, rendering unaffected |
 | Antivirus flags the EXE | PyInstaller false positive; add an exclusion |
+| Topaz says Starlight / Starlight Fast 3 *"requires at least 12GB of GPU Memory"* | Topaz 1.8 blocks these models below 12 GB — even on real 12 GB cards. Close Topaz and press **12GB Patch** (see above); your GPU must still hold the model's memory |
+| 12GB Patch says Topaz is open | Close Topaz completely (tray included), then press it again |
+| A value in the history table is cut off | Drag that column's edge to widen it; drag a title to move a column — both are remembered |
 | History row click opens the folder but no file selected | The file was moved/deleted after the render — the Booster opens its folder instead |
 
 ## FAQ
