@@ -11,7 +11,7 @@
 # SLP & SLF3 Booster
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
-[![Release](https://img.shields.io/badge/release-v2.0.6-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.6)
+[![Release](https://img.shields.io/badge/release-v2.0.7-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.7)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-23252b?style=for-the-badge)](#requirements)
 
 **A compact, 3D-styled launcher, tuner & live monitor for Topaz Video AI's SLP-2.5 / SLP-2.6 (Starlight Precision) and SLF-3 models — Windows, installed app with built-in auto-update.**
@@ -66,7 +66,7 @@ All of this in a compact app with a dark 3D-styled interface — a standard Wind
 | Model | Topaz's own settings | With the Booster | Time per 100 output frames |
 |---|---|---|---|
 | SLF-3 | chunk 121 / overlap 21 | chunk 181 / overlap 4 | 19.7 s → 15.7 s — **about 21% faster** |
-| SLP-2.6 | chunk 121 / overlap 21 | chunk 181 / overlap 4 | **about 15% faster** |
+| SLP-2.6 | chunk 121 / overlap 21 | chunk 181 / overlap 4 — on 16 GB cards chunk 361 / overlap 4 with the 640 / 32 tiles | **about 15% faster**; the 16 GB set a further 5% |
 
 The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render in this test. Results depend on GPU, resolution and source — compare one short clip before a long job.
 
@@ -104,13 +104,13 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
 
-1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.6.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.6/SLP_SLF3_Booster_Setup_v2.0.6.exe)**.
+1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.7.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.7/SLP_SLF3_Booster_Setup_v2.0.7.exe)**.
 2. Run it — a standard wizard installs the app to `C:\Program Files\SLP & SLF3 Booster` and creates desktop & Start Menu shortcuts. It gets its own entry in **Apps & features**. SLP Launcher Lite, if installed, is a separate program and is left untouched — the two do not share files, settings or history.
 3. Done. Future updates arrive **in-app**: the header button turns red **Update!** when a new release is published — one click installs it silently, no manual re-download.
 
 Every release carries a `SHA256SUMS.txt` file: compare the setup's SHA-256 with it before installing.
 
-> ℹ️ The latest release of SLP & SLF3 Booster is **v.2.0.6** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.6). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
+> ℹ️ The latest release of SLP & SLF3 Booster is **v.2.0.7** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.7). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
 
 Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to the app; if the install folder is read-only (the normal case), the app automatically uses `%LOCALAPPDATA%\SLP & SLF3 Booster` instead — its own folder, apart from SLP Launcher Lite's. Uninstall any time from Windows **Apps & features**.
 
@@ -134,7 +134,7 @@ Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to th
 
 *The main window as of v2.0.2, in **SLF-3** mode during a render.*
 
-*Left:* settings (pipeline parameters, VAE tiling, Topaz path & launch, log selector). *Right of settings:* Mode, profiles, the cuDNN panel, 12GB Patch and Autobackup (the screenshot shows v2.0.2, where the log selector was still on the right and 12GB Patch did not exist yet). *Right edge:* system monitor. *Below:* live render status with three 3D progress rings (chunk, file, queue) and the chunk table, then the render history.
+*Left:* settings (pipeline parameters, VAE tiling, Topaz path & launch, the log selector). *Right of settings:* profiles, the cuDNN panel, the **Mode** switch next to the 12GB Patch buttons, and Autobackup (the screenshot shows v2.0.2, an older layout). *Right edge:* system monitor. *Below:* live render status with three 3D progress rings (chunk, file, queue) and the chunk table, then the render history.
 
 - **Header** — app title, live Topaz status, the version-check / **Update!** button, and **GitHub** (opens this repository).
 - **Version strip** — the *installed* stack (Python / PyTorch / CUDA / cuDNN) is read from your actual Topaz folder, plus the active attention mode.
@@ -148,16 +148,16 @@ Topaz 1.8.0 replaced the engine behind **both** models, and added the new **SLF-
 |---|---|---|---|
 | 1.7.0 | ✔ | — | classic settings |
 | 1.7.1 / 1.7.2 | ✔ | — | chunk, overlap, VAE cap, color, tiles, offload, Fusion |
-| 1.8.0 and later | ✔ | ✔ | chunk + overlap for both; color, VAE tiles and offload **for SLP only** |
+| 1.8.0 and later | ✔ | ✔ | chunk + overlap for both; VAE cap, color, VAE tiles and offload **for SLP only** |
 
 **Mode** (top row, left of Profile — Topaz 1.8+ only) decides which settings are for which model:
 
-- **SLP** — `chunk`, `overlap`, `color`, the VAE tiles and `offload` are all applied.
+- **SLP** — `chunk`, `overlap`, `VAE cap`, `color`, the VAE tiles and `offload` are all applied.
 - **SLF-3** — only `chunk` and `overlap` are applied. SLF-3's engine manages the VAE, the colour and the decoder itself, so the other fields are greyed out rather than silently ignored.
 
-`VAE cap` and Fusion have no counterpart in the 1.8 engine and stay greyed out there for both models.
+Fusion has no counterpart in the 1.8 engine and stays greyed out there for both models. On 1.8+ the `VAE cap` goes to SLP's engine as its own VAE memory limit — its own value is 0.85; lower means less VRAM and a slower VAE.
 
-On Topaz 1.8+ the settings are arguments of the model's own calls; the Booster rewrites them for the current process only (see [How it works](#how-it-works-technical)). **One Launch covers both models**: press Launch once, then pick SLP or SLF-3 inside Topaz — the Render Status line shows which one is working (*runner: SLP-2.5/2.6* or *SLF-3*) and what it got, e.g. *chunk 121→181/overlap 4 · SLP: color wavelet · tiles 640/80, 480/60*.
+On Topaz 1.8+ the settings are arguments of the model's own calls; the Booster rewrites them for the current process only (see [How it works](#how-it-works-technical)). **One Launch covers both models**: press Launch once, then pick SLP or SLF-3 inside Topaz — the Render Status line shows which one is working (*runner: SLP-2.5/2.6* or *SLF-3*) and what it got, e.g. *chunk 121→181/overlap 4 · SLP: color wavelet · tiles 640/80, 480/60 · VAE cap 0.85*.
 
 The **cuDNN Patch** button serves the whole of Topaz — SLP and SLF-3 alike.
 
@@ -169,12 +169,13 @@ The red **⚡ Optimize settings** button reads your **GPU memory** (and the syst
 
 | Mode | VRAM | What is filled in |
 |---|---|---|
-| **SLP** | 14 GB and more | chunk **181**, overlap **4**, color **wavelet**, enc **640 / 80**, dec **480 / 60**, tiled **ON**, offload **cpu** |
+| **SLP** | 16 GB and more | chunk **361**, overlap **4**, color **wavelet**, enc **640 / 32**, dec **640 / 32**, tiled **ON**, offload **cpu**, VAE cap **0.85** — the measured fastest set |
+| **SLP** | 14–15 GB | chunk **181**, overlap **4**, color **wavelet**, enc **640 / 80**, dec **480 / 60**, tiled **ON**, offload **cpu**, VAE cap **0.85** |
 | **SLP** | under 14 GB | the same with chunk **121** — Topaz's own chunk, so the same memory as stock |
 | **SLF-3** | 14 GB and more | chunk **181**, overlap **4** — the only two settings SLF-3 takes |
 | **SLF-3** | under 14 GB | chunk **121**, overlap **4** |
 
-Why 181 and not more: on a 16 GB card it was the sweet spot for both models. 221–361 rendered in the same time while SLF-3 reached the card's full memory at 361 (about 11.9 GB for 181 frames, 15.9 GB for 361 at 720p). SLP needs roughly a quarter of SLF-3's memory per chunk.
+For **SLF-3** 181 is the sweet spot: 221–361 rendered in the same time while SLF-3 reached the card's full memory at 361 (about 11.9 GB for 181 frames, 15.9 GB for 361 at 720p). For **SLP-2.6**, measured separately on a 16 GB card at 720p (420 frames), chunk 361 with the 640 / 32 tiles was about 5 % faster than chunk 181 with the engine's own tiles (299 s against 315 s, average of two runs each) at a VRAM peak of about 15 GB — that is why the fast set is only given to 16 GB cards. Chunk 361 with the engine's own tiles alone was not faster (325 s), so take the set as a whole. It needs the card's memory to itself — with other GPU-heavy programs open, use the 181 set.
 
 **Memory cap:** whatever you type, the Booster never asks for more than the card can hold at the output resolution. If the value was lowered, Render Status says so: *chunk 121→197/overlap 4 (memory cap)*. A capped chunk is not slower — 197 rendered at the same speed as 181.
 
@@ -198,19 +199,20 @@ The button is a starting point, not a law: different GPUs, resolutions and backg
 | `Mode` | Which model the settings are for — **SLP** or **SLF-3**. Pick the model itself inside Topaz as usual | Topaz 1.8+ only | SLP |
 | `chunk` | Temporal chunk: source frames sent through the model in one pass. Must satisfy 4n+1 (121, 181, 361…). Bigger = fewer frames processed twice, but more VRAM | Both models; capped to the card's free memory. Topaz's own value: 121 | 361 |
 | `overlap` | Frames shared between consecutive chunks for seamless stitching. Topaz's own value: 21 | Both models | 4 |
-| `VAE cap` | `SLP25_VAE_CONV_MAX_MEM` budget (GiB) for VAE convolutions | — (the 1.8 engine has no such setting) | 0.5 |
+| `VAE cap` | `SLP25_VAE_CONV_MAX_MEM` budget (GiB) for VAE convolutions | SLP only — handed to the engine as its own VAE memory limit; its own value is 0.85 (what Optimize sets there). Lower = less VRAM, slower VAE | 0.5 |
 | `color` | Color-transfer method between chunks: `wavelet`, `lab`, `wavelet_adaptive`, `hsv`, `adain`, `none` | SLP only; the 1.8 engine's own choice is `wavelet` | lab |
 | `enc tile / enc ov` | VAE encoder tile size & overlap (px) for tiled encoding | SLP only; the 1.8 engine's own values are 640 / 80 | 640 / 32 |
 | `dec tile / dec ov` | VAE decoder tile size & overlap (px) | SLP only; the 1.8 engine's own values are 480 / 60 | 640 / 32 |
 | `enc tiled / dec tiled` | Toggle VAE encode/decode tiling on/off. Off = single pass — only for very large VRAM | SLP only | on / on |
 | `offload` | Where tensors wait between stages: **cpu** = system RAM (recommended for 8–16 GB cards) · **gpu** = keep everything on the GPU. On a 16 GB card `gpu` measured slower — up to 18% on Topaz 1.7.x and about 5% on Topaz 1.8 | SLP only | cpu |
 
-Other findings from A/B testing on Topaz 1.8.0 (16 GB card, 720p):
+Other findings from A/B testing on Topaz 1.8.0 (16 GB card, 720p), per model:
 
-- **color `none`** was not faster than `wavelet` on SLF-3, and `wavelet` keeps neighbouring chunks the same tint.
-- **larger VAE tiles** (640 / 32 on both stages) saved about 3% of the decode stage for roughly 5 GB more VRAM.
+- **SLP-2.6, chunk 361 with the engine's own tiles**: not faster than 181 / 4 (325 s against 315 s). The gain comes from 361 *together with* the 640 / 32 VAE tiles (299 s) — press **Optimize settings** to get the whole set.
+- **SLF-3, chunk 221–361**: same time as 181, much more memory.
+- **color `none`** was not faster than `wavelet` on SLF-3, and `wavelet` keeps neighbouring chunks the same tint. On SLP the colour matching stage takes under 5 s of a 300 s render.
+- **larger VAE tiles** (640 / 32 on both stages) cost roughly 3–5 GB more VRAM; on SLP they only pay off together with chunk 361.
 - **offload `gpu`** made the DiT stage about a third slower; the whole render about 5%.
-- **chunk 221–361**: same time as 181, much more memory.
 
 Fixed internals (A/B-tested, not exposed): causal slice 4, DiT window group 10, **attention = stock PyTorch SDPA**, full pool off.
 
@@ -408,9 +410,9 @@ progress bar with ETA.
 
 ## Render history
 
-One row per finished render: time, file, in/out resolution & fps, frames, chunks, total time as `hh:mm:ss`, and average fps. Click the 📁 icon to reveal the file in Explorer (if the file was moved, its folder opens instead). Rows are appended automatically the moment Topaz reports *"total processing time"* for a render — previews are excluded. **Clear History** wipes the table.
+One row per finished render: time, file, in/out resolution & fps, frames, chunks, total time as `hh:mm:ss`, and average fps. Click the 📁 icon to reveal the file in Explorer (if the file was moved, its folder opens instead). Rows are appended automatically the moment Topaz reports *"total processing time"* for a render — previews are excluded. **Clear History** asks first and keeps a dated copy of every row (`history_backup_<date>.json` in the app's data folder) before it empties the table.
 
-The columns are yours to arrange: drag a column's edge to make it wider or narrower, drag a column title left or right to move it — widths and order are remembered at the next start. Until you change anything, every column is fitted to its content the first time the table fills; the **File** column takes the remaining width.
+The columns are yours to arrange: every separator between two column titles carries a small ↔ mark — put the mouse on it and drag to make the column wider or narrower (the **File** column always takes the remaining width); drag a column title left or right to move it — widths and order are remembered at the next start. Until you change anything, every column is fitted to its content the first time the table fills.
 
 Each row belongs to exactly one render: the file name comes from Topaz's own command line (non-ASCII names — Cyrillic, Azerbaijani, Turkish, … — are kept as they are), and the frame count and the processing time are the engine's own numbers.
 
@@ -420,7 +422,7 @@ The Booster does **not** change Topaz's models, its license or its program files
 
 - on Topaz 1.7.1+ the first Launch adds two tiny loader files (`_slp_lite_hook.pth` and `_slp_lite_hook.py`) to the engine's `site-packages` folder — they do nothing but tell the engine to load the Booster's own `sitecustomize.py` from the app folder (one UAC prompt if Topaz lives under `C:\Program Files`);
 - on **Topaz 1.7.x** that module patches the SLP model's Python module at import time (chunk size, VAE tiling, color transfer, memory cap, attention mode);
-- on **Topaz 1.8+** the settings are arguments of the model's own calls: the module rewrites them for the current process — the temporal chunk and overlap for both models, and for SLP also the colour, the VAE tiles and the offload device. The chunk is capped to the GPU memory that is free when the render starts;
+- on **Topaz 1.8+** the settings are arguments of the model's own calls: the module rewrites them for the current process — the temporal chunk and overlap for both models, and for SLP also the colour, the VAE tiles, the offload device and the VAE memory limit. The chunk is capped to the GPU memory that is free when the render starts;
 - every value that was applied is written to the same log Topaz reads, and the Render Status line shows it.
 
 When Topaz exits, nothing of the tuning remains. The cuDNN patcher and the optional 12GB Patch are the **only** features that change existing files in the Topaz folder, and both keep backups to restore the originals.
@@ -435,7 +437,7 @@ Requires no admin rights for launching/monitoring; only the first Launch and the
 | *"Topaz is ALREADY running (started outside this launcher)"* | That instance has no tuned settings. Close it and launch from the Booster |
 | Settings don't seem active | Check the header and the Render Status hook line: it shows which model is working and what it got. Make sure you launched via 🚀 |
 | Render Status shows *chunk 121→197/overlap 4 (memory cap)* | The card cannot hold the chunk you typed at this resolution, so the largest one that fits was used. That is not slower — nothing to fix |
-| A bigger chunk is not faster | Normal: 181 / 4 is the sweet spot; larger values only need more memory |
+| A bigger chunk is not faster | Normal. SLF-3: 181 / 4 is the sweet spot and larger values only need more memory. SLP: 361 only helps together with the 640 / 32 VAE tiles — press **Optimize settings** for the whole set |
 | *Update* says no release has been published yet | The repository has no release at the moment — check again later |
 | **Mode** is greyed out | It only exists on Topaz 1.8+ (SLF-3 does not exist on 1.7.x) |
 | SLP fields are greyed out | Mode is set to **SLF-3**: its engine manages tiles, colour and the decoder itself. Switch Mode to SLP to use them |
@@ -465,7 +467,7 @@ No. All tuning is per-process. The cuDNN patch swaps only cuDNN DLLs and keeps b
 Yes. The temporal chunk is the biggest lever: Topaz's own 121 / 21 processes 21 of every 121 frames twice, 181 / 4 only 4. On a 16 GB card with Topaz 1.8.0 at 720p that was about 21% faster with SLF-3 and about 15% faster with SLP on long clips. Press **Optimize settings**, then **Launch**. Results depend on GPU, resolution and source.
 
 **Why is my chunk capped?**
-The Booster never asks for more memory than the card has free at the output resolution. SLF-3 needs about 11.9 GB for 181 frames at 720p and a full 16 GB card for 361 — and bigger chunks were not faster. If Render Status shows *(memory cap)*, the value shown is the right one for that render.
+The Booster never asks for more memory than the card has free at the output resolution. SLF-3 needs about 11.9 GB for 181 frames at 720p and a full 16 GB card for 361, and bigger chunks were not faster for SLF-3. For SLP the fast set (chunk 361 with the 640 / 32 tiles) needs about 15 GB. If Render Status shows *(memory cap)*, the value shown is the right one for that render.
 
 **Where is my data?**
 In `SLP_Lite_Data\` next to the app (or `%LOCALAPPDATA%\SLP & SLF3 Booster` when the install folder is read-only): `preset.json`, `profiles.json`, `history.json`, cached wheels. Uninstalling removes the app; delete that folder too for a fully clean removal. SLP Launcher Lite has its own, separate data folder.
