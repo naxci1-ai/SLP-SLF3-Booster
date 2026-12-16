@@ -11,7 +11,7 @@
 # SLP & SLF3 Booster
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
-[![Release](https://img.shields.io/badge/release-v2.0.5-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.5)
+[![Release](https://img.shields.io/badge/release-v2.0.6-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.6)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-23252b?style=for-the-badge)](#requirements)
 
 **A compact, 3D-styled launcher, tuner & live monitor for Topaz Video AI's SLP-2.5 / SLP-2.6 (Starlight Precision) and SLF-3 models — Windows, installed app with built-in auto-update.**
@@ -104,13 +104,13 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
 
-1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.5.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.5/SLP_SLF3_Booster_Setup_v2.0.5.exe)**.
+1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.6.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.6/SLP_SLF3_Booster_Setup_v2.0.6.exe)**.
 2. Run it — a standard wizard installs the app to `C:\Program Files\SLP & SLF3 Booster` and creates desktop & Start Menu shortcuts. It gets its own entry in **Apps & features**. SLP Launcher Lite, if installed, is a separate program and is left untouched — the two do not share files, settings or history.
 3. Done. Future updates arrive **in-app**: the header button turns red **Update!** when a new release is published — one click installs it silently, no manual re-download.
 
 Every release carries a `SHA256SUMS.txt` file: compare the setup's SHA-256 with it before installing.
 
-> ℹ️ The latest release of SLP & SLF3 Booster is **v.2.0.5** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.5). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
+> ℹ️ The latest release of SLP & SLF3 Booster is **v.2.0.6** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.6). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
 
 Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to the app; if the install folder is read-only (the normal case), the app automatically uses `%LOCALAPPDATA%\SLP & SLF3 Booster` instead — its own folder, apart from SLP Launcher Lite's. Uninstall any time from Windows **Apps & features**.
 
@@ -446,6 +446,7 @@ Requires no admin rights for launching/monitoring; only the first Launch and the
 | Antivirus flags the EXE | PyInstaller false positive; add an exclusion |
 | Topaz says Starlight / Starlight Fast 3 *"requires at least 12GB of GPU Memory"* | Topaz 1.8 blocks these models below 12 GB — even on real 12 GB cards. Close Topaz and press **12GB Patch** (see above); your GPU must still hold the model's memory |
 | 12GB Patch says Topaz is open | Close Topaz completely (tray included), then press it again |
+| The **Update!** button downloads, then the Booster stops responding and the installer says it cannot close the program | Happens with v.2.0.5 and older. End *SLP & SLF3 Booster* in Task Manager, click **Retry** in the installer window — or run the downloaded installer from `%TEMP%` yourself. Fixed in v.2.0.6 |
 | 12GB Patch is green but Starlight is still blocked | Patched with v.2.0.3 or v.2.0.4: Topaz kept running its old compiled code. Update, close Topaz, press **12GB Patch** once more, then start Topaz |
 | A value in the history table is cut off | Drag that column's edge to widen it; drag a title to move a column — both are remembered |
 | History shows a wrong file name, one row for two renders, or a frame rate like 15000 | Fixed in v.2.0.4. Rows stored by older versions are not rewritten — press **Clear History** once after updating |
