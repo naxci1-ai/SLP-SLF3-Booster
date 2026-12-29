@@ -11,7 +11,7 @@
 # SLP & SLF3 Booster
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
-[![Release](https://img.shields.io/badge/release-v2.0.7-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.7)
+[![Release](https://img.shields.io/badge/release-v2.0.8-4488d4?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.8)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-23252b?style=for-the-badge)](#requirements)
 
 **A compact, 3D-styled launcher, tuner & live monitor for Topaz Video AI's SLP-2.5 / SLP-2.6 (Starlight Precision) and SLF-3 models — Windows, installed app with built-in auto-update.**
@@ -57,7 +57,7 @@ Topaz Video AI ships the **SLP-2.5 / SLP-2.6 (Starlight Precision)** video-resto
 - **live-monitors every render** directly from Topaz's own log: current file, phase (VAE Encode → DiT Upscale → VAE Decode), chunk table, ETA, dual 3D progress rings;
 - **records a permanent history** of finished files (frames, chunks, total time, average fps) — click any row to open its folder;
 - **checks and patches the cuDNN library** inside Topaz's bundled PyTorch, from a SHA-256-verified official source;
-- **unlocks Starlight 2.6 and Starlight Fast 3 on 8–12 GB GPUs** (Topaz 1.8+) with the optional **12GB Patch** — reversible, the original file is backed up.
+- **tries to unlock Starlight 2.6 and Starlight Fast 3 on 12 GB GPUs** (Topaz 1.8+) by switching the NVIDIA driver's GSP firmware off in the registry — one UAC prompt, a Windows restart, reversible with **Revert**.
 
 All of this in a compact app with a dark 3D-styled interface — a standard Windows installer that keeps itself up to date.
 
@@ -66,7 +66,7 @@ All of this in a compact app with a dark 3D-styled interface — a standard Wind
 | Model | Topaz's own settings | With the Booster | Time per 100 output frames |
 |---|---|---|---|
 | SLF-3 | chunk 121 / overlap 21 | chunk 181 / overlap 4 | 19.7 s → 15.7 s — **about 21% faster** |
-| SLP-2.6 | chunk 121 / overlap 21 | chunk 181 / overlap 4 — on 16 GB cards chunk 361 / overlap 4 with the 640 / 32 tiles | **about 15% faster**; the 16 GB set a further 5% |
+| SLP-2.6 | chunk 121 / overlap 21 | chunk 181 / overlap 4 — on 16 GB cards chunk 361 / overlap 4 with the 572 / 32 tiles | **about 15% faster**; the 16 GB set a further 5% |
 
 The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render in this test. Results depend on GPU, resolution and source — compare one short clip before a long job.
 
@@ -82,8 +82,8 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 | Live monitor | File, phase, frames done/total, chunk counter, input/output fps, resolution, chunk time, ETA |
 | Progress | Two circular 3D rings — per-chunk progress and overall progress with "ends HH:MM" estimate |
 | Chunk table | Encode / DiT / Decode / total seconds and fps for each finished chunk |
-| History | One row per finished file, `hh:mm:ss` total time, folder-open on click; columns can be resized and reordered, and it is remembered |
-| 12GB Patch | Lowers Topaz's 12 GB rule for Starlight 2.6 / Starlight Fast 3 so 8–12 GB GPUs can use them (Topaz 1.8+): red when Topaz blocks your GPU, green when patched, **Revert** restores the original |
+| History | One row per finished render (the same file exported again gets its own row) with a number of its own in **#**, `hh:mm:ss` total time, folder-open on click; columns can be resized and reordered, and it is remembered |
+| 12GB Patch | Switches the NVIDIA driver's GSP firmware off so Topaz 1.8 stops refusing Starlight 2.6 / Starlight Fast 3 on 12 GB GPUs: red when Topaz blocks your GPU, yellow until Windows is restarted, green when it is active; **Revert** restores the previous setting |
 | Log analyzer | Open ANY Topaz `.tzlog` and replay its analysis (read-only) |
 | Profiles | Save / load / delete named setting profiles |
 | cuDNN | Version check (green/red), two patch targets, verified download, safe swap with backup |
@@ -104,13 +104,13 @@ The SLF-3 output was frame-by-frame brightness-identical to Topaz's own render i
 
 [![Download SLP & SLF3 Booster](https://img.shields.io/badge/%E2%AC%87_Download-Setup.exe-2fa06b?style=for-the-badge)](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/latest)
 
-1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.7.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.7/SLP_SLF3_Booster_Setup_v2.0.7.exe)**.
+1. Download the installer from the [**Releases**](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases) page — the file is named `SLP_SLF3_Booster_Setup_vX.Y.Z.exe`; current version: **[SLP_SLF3_Booster_Setup_v2.0.8.exe](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/download/v2.0.8/SLP_SLF3_Booster_Setup_v2.0.8.exe)**.
 2. Run it — a standard wizard installs the app to `C:\Program Files\SLP & SLF3 Booster` and creates desktop & Start Menu shortcuts. It gets its own entry in **Apps & features**. SLP Launcher Lite, if installed, is a separate program and is left untouched — the two do not share files, settings or history.
 3. Done. Future updates arrive **in-app**: the header button turns red **Update!** when a new release is published — one click installs it silently, no manual re-download.
 
 Every release carries a `SHA256SUMS.txt` file: compare the setup's SHA-256 with it before installing.
 
-> ℹ️ The latest release of SLP & SLF3 Booster is **v.2.0.7** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.7). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
+> ℹ️ The latest release of SLP & SLF3 Booster is **v.2.0.8** — see the [release notes](https://github.com/naxci1-ai/SLP-SLF3-Booster/releases/tag/v2.0.8). For **Topaz Video AI 1.7.2 and older** you can also keep using the previous version **SLP Launcher Lite v1.8.4** from the [previous repository](https://github.com/naxci1-ai/SLP-Launcher-Lite/releases/tag/v1.8.4) — it is a separate program and does not support Topaz 1.8; both can be installed and used side by side.
 
 Your settings, profiles and history live in a `SLP_Lite_Data\` folder next to the app; if the install folder is read-only (the normal case), the app automatically uses `%LOCALAPPDATA%\SLP & SLF3 Booster` instead — its own folder, apart from SLP Launcher Lite's. Uninstall any time from Windows **Apps & features**.
 
@@ -169,13 +169,13 @@ The red **⚡ Optimize settings** button reads your **GPU memory** (and the syst
 
 | Mode | VRAM | What is filled in |
 |---|---|---|
-| **SLP** | 16 GB and more | chunk **361**, overlap **4**, color **wavelet**, enc **640 / 32**, dec **640 / 32**, tiled **ON**, offload **cpu**, VAE cap **0.85** — the measured fastest set |
+| **SLP** | 16 GB and more | chunk **361**, overlap **4**, color **wavelet**, enc **572 / 32**, dec **572 / 32**, tiled **ON**, offload **cpu**, VAE cap **0.85** — the measured fastest set |
 | **SLP** | 14–15 GB | chunk **181**, overlap **4**, color **wavelet**, enc **640 / 80**, dec **480 / 60**, tiled **ON**, offload **cpu**, VAE cap **0.85** |
 | **SLP** | under 14 GB | the same with chunk **121** — Topaz's own chunk, so the same memory as stock |
 | **SLF-3** | 14 GB and more | chunk **181**, overlap **4** — the only two settings SLF-3 takes |
 | **SLF-3** | under 14 GB | chunk **121**, overlap **4** |
 
-For **SLF-3** 181 is the sweet spot: 221–361 rendered in the same time while SLF-3 reached the card's full memory at 361 (about 11.9 GB for 181 frames, 15.9 GB for 361 at 720p). For **SLP-2.6**, measured separately on a 16 GB card at 720p (420 frames), chunk 361 with the 640 / 32 tiles was about 5 % faster than chunk 181 with the engine's own tiles (299 s against 315 s, average of two runs each) at a VRAM peak of about 15 GB — that is why the fast set is only given to 16 GB cards. Chunk 361 with the engine's own tiles alone was not faster (325 s), so take the set as a whole. It needs the card's memory to itself — with other GPU-heavy programs open, use the 181 set.
+For **SLF-3** 181 is the sweet spot: 221–361 rendered in the same time while SLF-3 reached the card's full memory at 361 (about 11.9 GB for 181 frames, 15.9 GB for 361 at 720p). For **SLP-2.6**, measured separately on a 16 GB card at 720p (420 frames), chunk 361 with the 640 / 32 tiles was about 5 % faster than chunk 181 with the engine's own tiles (299 s against 315 s, average of two runs each) at a VRAM peak of about 15 GB — that is why the fast set is only given to 16 GB cards. Measured on 2026-12-29: 572 / 32 tiles render at the same speed as 640 / 32 at 720p and 4 % faster at 1080p, with 1.8 GB less VRAM (peak about 13 GB) — so 572 / 32 is the default and what Optimize writes; a saved old default of 640 / 32 is switched to it once (Profiles keep their values). Chunk 361 with the engine's own tiles alone was not faster (325 s), so take the set as a whole. It needs the card's memory to itself — with other GPU-heavy programs open, use the 181 set.
 
 **Memory cap:** whatever you type, the Booster never asks for more than the card can hold at the output resolution. If the value was lowered, Render Status says so: *chunk 121→197/overlap 4 (memory cap)*. A capped chunk is not slower — 197 rendered at the same speed as 181.
 
@@ -201,17 +201,17 @@ The button is a starting point, not a law: different GPUs, resolutions and backg
 | `overlap` | Frames shared between consecutive chunks for seamless stitching. Topaz's own value: 21 | Both models | 4 |
 | `VAE cap` | `SLP25_VAE_CONV_MAX_MEM` budget (GiB) for VAE convolutions | SLP only — handed to the engine as its own VAE memory limit; its own value is 0.85 (what Optimize sets there). Lower = less VRAM, slower VAE | 0.5 |
 | `color` | Color-transfer method between chunks: `wavelet`, `lab`, `wavelet_adaptive`, `hsv`, `adain`, `none` | SLP only; the 1.8 engine's own choice is `wavelet` | lab |
-| `enc tile / enc ov` | VAE encoder tile size & overlap (px) for tiled encoding | SLP only; the 1.8 engine's own values are 640 / 80 | 640 / 32 |
-| `dec tile / dec ov` | VAE decoder tile size & overlap (px) | SLP only; the 1.8 engine's own values are 480 / 60 | 640 / 32 |
+| `enc tile / enc ov` | VAE encoder tile size & overlap (px) for tiled encoding | SLP only; the 1.8 engine's own values are 640 / 80 | 572 / 32 |
+| `dec tile / dec ov` | VAE decoder tile size & overlap (px) | SLP only; the 1.8 engine's own values are 480 / 60 | 572 / 32 |
 | `enc tiled / dec tiled` | Toggle VAE encode/decode tiling on/off. Off = single pass — only for very large VRAM | SLP only | on / on |
 | `offload` | Where tensors wait between stages: **cpu** = system RAM (recommended for 8–16 GB cards) · **gpu** = keep everything on the GPU. On a 16 GB card `gpu` measured slower — up to 18% on Topaz 1.7.x and about 5% on Topaz 1.8 | SLP only | cpu |
 
 Other findings from A/B testing on Topaz 1.8.0 (16 GB card, 720p), per model:
 
-- **SLP-2.6, chunk 361 with the engine's own tiles**: not faster than 181 / 4 (325 s against 315 s). The gain comes from 361 *together with* the 640 / 32 VAE tiles (299 s) — press **Optimize settings** to get the whole set.
+- **SLP-2.6, chunk 361 with the engine's own tiles**: not faster than 181 / 4 (325 s against 315 s). The gain comes from 361 *together with* large VAE tiles (299 s with 640 / 32; Optimize writes 572 / 32 — same speed at 720p, 4 % faster at 1080p, 1.8 GB less VRAM) — press **Optimize settings** to get the whole set.
 - **SLF-3, chunk 221–361**: same time as 181, much more memory.
 - **color `none`** was not faster than `wavelet` on SLF-3, and `wavelet` keeps neighbouring chunks the same tint. On SLP the colour matching stage takes under 5 s of a 300 s render.
-- **larger VAE tiles** (640 / 32 on both stages) cost roughly 3–5 GB more VRAM; on SLP they only pay off together with chunk 361.
+- **larger VAE tiles** (572 / 32 on both stages) cost a few GB more VRAM (peak about 13 GB); on SLP they only pay off together with chunk 361.
 - **offload `gpu`** made the DiT stage about a third slower; the whole render about 5%.
 
 Fixed internals (A/B-tested, not exposed): causal slice 4, DiT window group 10, **attention = stock PyTorch SDPA**, full pool off.
@@ -237,15 +237,20 @@ Rules enforced for safety: Topaz must be **completely closed** before patching (
 
 **Every new Topaz version requires a cuDNN update — press Patch after installing a new Topaz.**
 
-**12GB Patch — Starlight 2.6 and Starlight Fast 3 on 8–12 GB GPUs (Topaz 1.8+).** Topaz 1.8 asks for 12 GB of GPU memory before it offers these two models, and it measures the memory the way Windows reports it — slightly less than the card's name, so even real 12 GB cards get *"requires at least 12GB of GPU Memory"*. The button sits directly under the cuDNN row:
+**12GB Patch — Starlight 2.6 and Starlight Fast 3 on 12 GB GPUs (Topaz 1.8+).** Topaz 1.8 asks for 12 GB of GPU memory before it offers these two models, and it measures the memory the way Windows reports it, which is a little less than the card's name — so even real 12 GB cards get *"requires at least 12GB of GPU Memory"*.
 
-- **red** — Topaz blocks these models on your GPU: press **12GB Patch**. It lowers that one rule inside `Topaz Video.exe` from 12 GB to 6 GB. Topaz must be closed; one UAC prompt when Topaz is in `C:\Program Files`. The original file is backed up first.
-- **green** — patched. **Revert** next to it restores the original `Topaz Video.exe` at any time.
-- no colour — your GPU passes Topaz's rule anyway (16 GB and up), nothing to do.
+**12GB Patch** switches the NVIDIA driver's **GSP firmware** off in the Windows registry (`EnableGpuFirmware = 0` under `HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Parameters`). A Topaz forum user reports that Starlight became available on an RTX 5070 12 GB this way. `Topaz Video.exe` is not touched. One UAC prompt. The button **checks first** and tells you when Topaz does not block your GPU — nothing is written without your Yes.
 
-Topaz keeps its window code **compiled in a cache**, and it only rebuilds that cache when the cached files are gone. **12GB Patch** and **Revert** empty the cache, so the change takes effect the next time Topaz starts (that first start is a little slower). v.2.0.3 and v.2.0.4 did not empty it — if you pressed 12GB Patch with one of them, close Topaz and press **12GB Patch** once more.
+**No guarantee.** This is not an official fix: it worked for some users with 12 GB cards, but not for all. You can try it until Topaz brings an official patch in a new version — we could not test it ourselves (no 12 GB card here).
 
-What it does not do: give the model more memory. Starlight Fast 3 takes about 10 GB at 720p and Starlight 2.6 about 7 GB, so on an 8 GB card Starlight Fast 3 will most likely run out of memory — use Starlight 2.6 there. The patch was measured on a 16 GB card only; if you run it on a real 8–12 GB card, your feedback in the [issues](https://github.com/naxci1-ai/SLP-SLF3-Booster/issues) is welcome. A **Topaz update replaces the patched file** — press the button again afterwards. The patched file loses Topaz's digital signature until you press Revert.
+- **red** — Topaz blocks these models on your GPU and nothing is written yet: press **12GB Patch**.
+- **yellow** — the setting is written, but Windows was not restarted. **Restart the PC**; the button turns green once it has taken effect.
+- **green** — active since the last restart: as far as the check can tell, Windows reports enough memory and Topaz offers the models.
+- no colour — your GPU passes the rule anyway (16 GB and up); pressed, the button says the patch is not needed here.
+
+If the button is red again after the restart, this GPU still reports too little memory — **Revert** puts the previous driver setting back (restart again). The setting is Windows-wide: every program runs without the firmware while it is active. If Windows comes up without the NVIDIA driver afterwards, start it in Safe Mode, delete `EnableGpuFirmware` under the key above and restart.
+
+What it does not do: give the model more memory. Starlight Fast 3 takes about 10 GB at 720p output, so keep an eye on the VRAM bar.
 
 ## Log analyzer (external tzlog)
 
@@ -410,7 +415,7 @@ progress bar with ETA.
 
 ## Render history
 
-One row per finished render: time, file, in/out resolution & fps, frames, chunks, total time as `hh:mm:ss`, and average fps. Click the 📁 icon to reveal the file in Explorer (if the file was moved, its folder opens instead). Rows are appended automatically the moment Topaz reports *"total processing time"* for a render — previews are excluded. **Clear History** asks first and keeps a dated copy of every row (`history_backup_<date>.json` in the app's data folder) before it empties the table.
+One row per finished render: time, file, in/out resolution & fps, frames, chunks, total time as `hh:mm:ss`, and average fps. Every render is its own row: the same file exported again with other settings or another output name is a new row. Each render gets the next number in the **#** column and keeps it (the newest has the highest number; the numbering goes on after Clear History, so no two renders share a number). Click the 📁 icon to reveal the file in Explorer (if the file was moved, its folder opens instead). Rows are appended automatically the moment Topaz reports *"total processing time"* for a render — previews are excluded. **Clear History** asks first and keeps a dated copy of every row (`history_backup_<date>.json` in the app's data folder) before it empties the table.
 
 The columns are yours to arrange: every separator between two column titles carries a small ↔ mark — put the mouse on it and drag to make the column wider or narrower (the **File** column always takes the remaining width); drag a column title left or right to move it — widths and order are remembered at the next start. Until you change anything, every column is fitted to its content the first time the table fills.
 
@@ -425,9 +430,9 @@ The Booster does **not** change Topaz's models, its license or its program files
 - on **Topaz 1.8+** the settings are arguments of the model's own calls: the module rewrites them for the current process — the temporal chunk and overlap for both models, and for SLP also the colour, the VAE tiles, the offload device and the VAE memory limit. The chunk is capped to the GPU memory that is free when the render starts;
 - every value that was applied is written to the same log Topaz reads, and the Render Status line shows it.
 
-When Topaz exits, nothing of the tuning remains. The cuDNN patcher and the optional 12GB Patch are the **only** features that change existing files in the Topaz folder, and both keep backups to restore the originals.
+When Topaz exits, nothing of the tuning remains. The cuDNN patcher is the **only** feature that changes existing files in the Topaz folder, and it keeps backups to restore the originals. The 12GB Patch changes the Windows registry instead and keeps a record to restore it.
 
-Requires no admin rights for launching/monitoring; only the first Launch and the optional cuDNN and 12GB patches may need elevation.
+Requires no admin rights for launching/monitoring; only the first Launch, the optional cuDNN patch and 12GB Patch may need elevation.
 
 ## Troubleshooting
 
@@ -437,7 +442,7 @@ Requires no admin rights for launching/monitoring; only the first Launch and the
 | *"Topaz is ALREADY running (started outside this launcher)"* | That instance has no tuned settings. Close it and launch from the Booster |
 | Settings don't seem active | Check the header and the Render Status hook line: it shows which model is working and what it got. Make sure you launched via 🚀 |
 | Render Status shows *chunk 121→197/overlap 4 (memory cap)* | The card cannot hold the chunk you typed at this resolution, so the largest one that fits was used. That is not slower — nothing to fix |
-| A bigger chunk is not faster | Normal. SLF-3: 181 / 4 is the sweet spot and larger values only need more memory. SLP: 361 only helps together with the 640 / 32 VAE tiles — press **Optimize settings** for the whole set |
+| A bigger chunk is not faster | Normal. SLF-3: 181 / 4 is the sweet spot and larger values only need more memory. SLP: 361 only helps together with large VAE tiles (572 / 32) — press **Optimize settings** for the whole set |
 | *Update* says no release has been published yet | The repository has no release at the moment — check again later |
 | **Mode** is greyed out | It only exists on Topaz 1.8+ (SLF-3 does not exist on 1.7.x) |
 | SLP fields are greyed out | Mode is set to **SLF-3**: its engine manages tiles, colour and the decoder itself. Switch Mode to SLP to use them |
@@ -446,12 +451,13 @@ Requires no admin rights for launching/monitoring; only the first Launch and the
 | Patch says *ACCESS DENIED* after accepting UAC | Something is blocking the elevated copy — right-click `SLP_SLF3_Booster.exe` → **Run as administrator**, then Patch |
 | GPU/VRAM bars show `—` | `nvidia-smi` not available (driver issue) — monitoring only, rendering unaffected |
 | Antivirus flags the EXE | PyInstaller false positive; add an exclusion |
-| Topaz says Starlight / Starlight Fast 3 *"requires at least 12GB of GPU Memory"* | Topaz 1.8 blocks these models below 12 GB — even on real 12 GB cards. Close Topaz and press **12GB Patch** (see above); your GPU must still hold the model's memory |
-| 12GB Patch says Topaz is open | Close Topaz completely (tray included), then press it again |
+| Topaz says Starlight / Starlight Fast 3 *"requires at least 12GB of GPU Memory"* | Topaz 1.8 asks for 12 GB of GPU memory and can refuse even a real 12 GB card. Press **12GB Patch** (see above), then restart Windows — no guarantee, it worked for some users; try it until Topaz brings an official patch in a new version. If the button is red again afterwards, this GPU still reports too little memory — press **Revert** and wait for a Topaz update |
+| 12GB Patch is yellow | The setting is written, but Windows was not restarted since. Restart the PC — with Fast Startup turned on a shutdown is not enough |
+| 12GB Patch is red again after the restart | The driver still reports too little memory on this GPU. **Revert** restores the previous setting; wait for a Topaz update |
 | The **Update!** button downloads, then the Booster stops responding and the installer says it cannot close the program | Happens with v.2.0.5 and older. End *SLP & SLF3 Booster* in Task Manager, click **Retry** in the installer window — or run the downloaded installer from `%TEMP%` yourself. Fixed in v.2.0.6 |
-| 12GB Patch is green but Starlight is still blocked | Patched with v.2.0.3 or v.2.0.4: Topaz kept running its old compiled code. Update, close Topaz, press **12GB Patch** once more, then start Topaz |
 | A value in the history table is cut off | Drag that column's edge to widen it; drag a title to move a column — both are remembered |
 | History shows a wrong file name, one row for two renders, or a frame rate like 15000 | Fixed in v.2.0.4. Rows stored by older versions are not rewritten — press **Clear History** once after updating |
+| The same file was exported several times, but Render History shows it only once | Fixed in v.2.0.8: every render now has its own id, so each export is its own row (see #8). Exports that older versions skipped cannot be recovered |
 | A field in Settings looks switched off but not greyed | Since v.2.0.4 switched-off fields and their captions are grey; hover for the reason (e.g. color and VAE tiles in Mode = SLF-3) |
 | History row click opens the folder but no file selected | The file was moved/deleted after the render — the Booster opens its folder instead |
 
@@ -467,7 +473,7 @@ No. All tuning is per-process. The cuDNN patch swaps only cuDNN DLLs and keeps b
 Yes. The temporal chunk is the biggest lever: Topaz's own 121 / 21 processes 21 of every 121 frames twice, 181 / 4 only 4. On a 16 GB card with Topaz 1.8.0 at 720p that was about 21% faster with SLF-3 and about 15% faster with SLP on long clips. Press **Optimize settings**, then **Launch**. Results depend on GPU, resolution and source.
 
 **Why is my chunk capped?**
-The Booster never asks for more memory than the card has free at the output resolution. SLF-3 needs about 11.9 GB for 181 frames at 720p and a full 16 GB card for 361, and bigger chunks were not faster for SLF-3. For SLP the fast set (chunk 361 with the 640 / 32 tiles) needs about 15 GB. If Render Status shows *(memory cap)*, the value shown is the right one for that render.
+The Booster never asks for more memory than the card has free at the output resolution. SLF-3 needs about 11.9 GB for 181 frames at 720p and a full 16 GB card for 361, and bigger chunks were not faster for SLF-3. For SLP the fast set (chunk 361 with the 572 / 32 tiles) needs about 13 GB. If Render Status shows *(memory cap)*, the value shown is the right one for that render.
 
 **Where is my data?**
 In `SLP_Lite_Data\` next to the app (or `%LOCALAPPDATA%\SLP & SLF3 Booster` when the install folder is read-only): `preset.json`, `profiles.json`, `history.json`, cached wheels. Uninstalling removes the app; delete that folder too for a fully clean removal. SLP Launcher Lite has its own, separate data folder.
